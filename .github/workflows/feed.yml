@@ -1,0 +1,41 @@
+name: Обновить ленту PinLite
+
+on:
+  schedule:
+    # каждые 3 часа по UTC; GitHub может задержать запуск на 10–30 минут
+    - cron: "0 */3 * * *"
+  workflow_dispatch:      # кнопка "Run workflow" — запустить вручную
+
+permissions:
+  contents: write         # чтобы бот мог сохранить feed.json в репозиторий
+
+jobs:
+  build-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Забрать репозиторий
+        uses: actions/checkout@v4
+
+      - name: Поставить Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Собрать ленту из Pinterest
+        run: python make_feed.py --out feed.json
+
+      - name: Проверить ленту
+        continue-on-error: true
+        run: python make_feed.py --out feed.json --selftest
+
+      - name: Сохранить feed.json в репозиторий
+        run: |
+          git config user.name  "PinLite Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add feed.json
+          if git diff --quiet --cached; then
+            echo "Лента не изменилась — сохранять нечего"
+          else
+            git commit -m "Лента обновлена $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
