@@ -35,6 +35,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 # ---------------------------------------------------------------- настройки
@@ -43,10 +44,30 @@ import urllib.request
 # Хотите свои — откройте доску на Pinterest, посмотрите адрес
 # (например https://www.pinterest.com/vasya/priroda/) и впишите "vasya/priroda".
 SOURCES = [
-    "pinterest/home-decor",
-    "pinterest/fashion",
-    "pinterest/beauty",
-    "@pinterest",
+    # --- природа и пейзажи -------------------------------------------
+    "floreskadyn6/mountain-landscape-photography",
+    "loverosebee/mountains-landscapes",
+    "nonni2418/photos-sea-forest-mountains-trees",
+    "artaxerxes74/mountain-landscape-photography",
+
+    # --- русские мемы -------------------------------------------------
+    "alicelvis/russian-memes",
+    "radvilestad17/русские-мемы",
+
+    # --- 2007 ---------------------------------------------------------
+    "heinlinxtun/2007-aesthetic",
+
+    # --- 2017 и 2010-е ------------------------------------------------
+    "princeofweebhell/2017-aesthetic",
+    "themalesoprano/2010s-core",
+
+    # --- retro (80-е / 90-е / 2000-е) ---------------------------------
+    "corbinpresnar/1980s-to-2000s-retro-aesthetic",
+
+    # --- older brother core -------------------------------------------
+    "23rdboy/older-brother-core",
+    "ch0c0_m1lk_/2000s-older-brother-core",
+    "theresacrabonyoursleeve/2000s-older-brother-core",
 ]
 
 MAX_PINS = 400          # сколько всего пинов хранить в ленте
@@ -135,19 +156,27 @@ def widget_url(source):
     source = source.strip()
     if not source:
         return None
+    def esc(value):
+        # русские названия досок надо превращать в %D0%93... иначе сервер
+        # Pinterest не поймёт адрес
+        return urllib.parse.quote(value, safe="")
+
     if source.startswith("@"):
-        return WIDGET_USER % source[1:]
+        return WIDGET_USER % esc(source[1:])
     if "pinterest.com/" in source:            # вставили ссылку на доску
         tail = source.split("pinterest.com/", 1)[1].strip("/")
         parts = [p for p in tail.split("/") if p]
         if len(parts) >= 2:
-            return WIDGET_BOARD % (parts[0] + "/" + parts[1])
+            return WIDGET_BOARD % (esc(parts[0]) + "/" + esc(parts[1]))
         if len(parts) == 1:
-            return WIDGET_USER % parts[0]
+            return WIDGET_USER % esc(parts[0])
         return None
     if source.startswith("board:"):
-        return WIDGET_BOARD % source[6:]
-    return WIDGET_BOARD % source
+        source = source[6:]
+    if "/" in source:
+        user, _, board = source.partition("/")
+        return WIDGET_BOARD % (esc(user) + "/" + esc(board))
+    return WIDGET_USER % esc(source)
 
 
 def fetch_source(source, use_https, log=print):
@@ -178,6 +207,8 @@ def fetch_source(source, use_https, log=print):
         pin_id = str(pin.get("id") or "").strip()
         if not pin_id.isdigit():
             continue
+        if pin.get("is_video") or pin.get("story_pin_data"):
+            continue        # видео и «стори» на старом Android не покажутся
         thumb, full = pick_images(pin)
         if not thumb or not full:
             continue
