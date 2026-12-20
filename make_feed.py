@@ -44,33 +44,44 @@ import urllib.request
 # Хотите свои — откройте доску на Pinterest, посмотрите адрес
 # (например https://www.pinterest.com/vasya/priroda/) и впишите "vasya/priroda".
 SOURCES = [
-    # --- природа и пейзажи -------------------------------------------
-    "floreskadyn6/mountain-landscape-photography",
-    "loverosebee/mountains-landscapes",
-    "nonni2418/photos-sea-forest-mountains-trees",
-    "artaxerxes74/mountain-landscape-photography",
-
-    # --- русские мемы -------------------------------------------------
+    # --- мемы: старые и сегодняшние -----------------------------------
     "alicelvis/russian-memes",
     "radvilestad17/русские-мемы",
+    "levulia31/смешные-картинки",
+    "vvkusk/мем",
+    "korzlera722/самые-смешные-картинки",
+    "bioniclekid/dank-memes",
+    "FancyPeacock123/dank-memes",
+    "dankyourself/funny-memes",
 
-    # --- 2007 ---------------------------------------------------------
-    "heinlinxtun/2007-aesthetic",
+    # --- Y2K ----------------------------------------------------------
+    "codywalton/design-y2k-aesthetic",
+    "aesthetics/y2k-aesthetic",
 
-    # --- 2017 и 2010-е ------------------------------------------------
-    "princeofweebhell/2017-aesthetic",
-    "themalesoprano/2010s-core",
-
-    # --- retro (80-е / 90-е / 2000-е) ---------------------------------
-    "corbinpresnar/1980s-to-2000s-retro-aesthetic",
+    # --- старая техника -----------------------------------------------
+    "ilroberto/retro-tech",
+    "cuauhtemouc/retro-tech",
+    "andiroo42/retro-tech",
 
     # --- older brother core -------------------------------------------
     "23rdboy/older-brother-core",
     "ch0c0_m1lk_/2000s-older-brother-core",
     "theresacrabonyoursleeve/2000s-older-brother-core",
+
+    # --- 2007 / 2010-е / 2017 -----------------------------------------
+    "heinlinxtun/2007-aesthetic",
+    "themalesoprano/2010s-core",
+    "princeofweebhell/2017-aesthetic",
+
+    # --- retro --------------------------------------------------------
+    "corbinpresnar/1980s-to-2000s-retro-aesthetic",
+
+    # --- природа (для разбавки) ---------------------------------------
+    "loverosebee/mountains-landscapes",
+    "nonni2418/photos-sea-forest-mountains-trees",
 ]
 
-MAX_PINS = 400          # сколько всего пинов хранить в ленте
+MAX_PINS = 600          # сколько всего пинов хранить в ленте
 CARD_WIDTH_DP = 109     # ширина картинки в карточке (совпадает с клиентом)
 CARD_MIN, CARD_MAX = 60, 320
 
