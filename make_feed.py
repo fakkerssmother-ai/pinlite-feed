@@ -57,7 +57,8 @@ SOURCES = [
     # --- Y2K ----------------------------------------------------------
     "codywalton/design-y2k-aesthetic",
     "aesthetics/y2k-aesthetic",
-
+    "notmore469/2k17
+    "notmore469/Пейзажи"
     # --- старая техника -----------------------------------------------
     "ilroberto/retro-tech",
     "cuauhtemouc/retro-tech",
