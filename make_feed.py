@@ -67,6 +67,7 @@ SOURCES = [
     "ilroberto/retro-tech",
     "cuauhtemouc/retro-tech",
     "andiroo42/retro-tech",
+    "notmore469/рисунки",
 
     # --- older brother core -------------------------------------------
     "23rdboy/older-brother-core",
