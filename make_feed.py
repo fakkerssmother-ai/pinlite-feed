@@ -55,6 +55,8 @@ SOURCES = [
     "dankyourself/funny-memes",
     "Gulya/Мемы",
     "notmore469/for-PinLite",
+    "notmore469/Смешное",
+    "notmore469/ПОСХАЛКА",
 
     # --- Y2K ---------------------------------------------------------
     "aesthetics/y2k-aesthetic",
@@ -84,7 +86,7 @@ SOURCES = [
     "nonni2418/photos-sea-forest-mountains-trees",
 ]
 
-MAX_PINS = 900          # сколько всего пинов хранить в ленте
+MAX_PINS = 1300          # сколько всего пинов хранить в ленте
 CARD_WIDTH_DP = 109     # ширина картинки в карточке (совпадает с клиентом)
 CARD_MIN, CARD_MAX = 60, 320
 
