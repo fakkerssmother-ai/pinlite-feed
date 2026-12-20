@@ -53,13 +53,14 @@ SOURCES = [
     "bioniclekid/dank-memes",
     "FancyPeacock123/dank-memes",
     "dankyourself/funny-memes",
-    "Gulya/Мемы",
-    "notmore469/for-PinLite",
+    # "anya/Мемы",                 # 404: доски нет или она приватная
+    "notmore469/for-PinLite",  
+    "notmore469/ПОСХАЛКА", # в адресе дефис, не пробел
     "notmore469/Смешное",
-    "notmore469/ПОСХАЛКА",
-
+    "Gulya/Мемы",
     # --- Y2K ---------------------------------------------------------
     "aesthetics/y2k-aesthetic",
+    "codywalton/design-y2k-aesthetic",
     "notmore469/2k17",
     "notmore469/Пейзажи",
     # --- старая техника -----------------------------------------------
@@ -86,7 +87,10 @@ SOURCES = [
     "nonni2418/photos-sea-forest-mountains-trees",
 ]
 
-MAX_PINS = 1300          # сколько всего пинов хранить в ленте
+MAX_PINS = 1200
+
+# Брать ли видео-пины (показывается их картинка-постер).
+INCLUDE_VIDEO = True          # сколько всего пинов хранить в ленте
 CARD_WIDTH_DP = 109     # ширина картинки в карточке (совпадает с клиентом)
 CARD_MIN, CARD_MAX = 60, 320
 
@@ -223,8 +227,11 @@ def fetch_source(source, use_https, log=print):
         pin_id = str(pin.get("id") or "").strip()
         if not pin_id.isdigit():
             continue
-        if pin.get("is_video") or pin.get("story_pin_data"):
-            continue        # видео и «стори» на старом Android не покажутся
+        # Видео-пины тоже берём: у них есть постер-картинка (обычный JPEG),
+        # а сам ролик на старом Android всё равно не проиграть — покажется
+        # картинка. Отключить: INCLUDE_VIDEO = False.
+        if INCLUDE_VIDEO is False and (pin.get("is_video") or pin.get("story_pin_data")):
+            continue
         thumb, full = pick_images(pin)
         if not thumb or not full:
             continue
