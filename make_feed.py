@@ -56,8 +56,7 @@ SOURCES = [
     "anya/Мемы",
     "notmore469/for PinLite",
 
-    # --- Y2K ----------------------------------------------------------
-    "codywalton/design-y2k-aesthetic",
+    # --- Y2K ---------------------------------------------------------
     "aesthetics/y2k-aesthetic",
     "notmore469/2k17",
     "notmore469/Пейзажи",
@@ -70,6 +69,7 @@ SOURCES = [
     "23rdboy/older-brother-core",
     "ch0c0_m1lk_/2000s-older-brother-core",
     "theresacrabonyoursleeve/2000s-older-brother-core",
+    "notmore469/WMP",
 
     # --- 2007 / 2010-е / 2017 -----------------------------------------
     "heinlinxtun/2007-aesthetic",
