@@ -53,8 +53,8 @@ SOURCES = [
     "bioniclekid/dank-memes",
     "FancyPeacock123/dank-memes",
     "dankyourself/funny-memes",
-    "anya/Мемы",
-    "notmore469/for PinLite",
+    "Gulya/Мемы",
+    "notmore469/for-PinLite",
 
     # --- Y2K ---------------------------------------------------------
     "aesthetics/y2k-aesthetic",
